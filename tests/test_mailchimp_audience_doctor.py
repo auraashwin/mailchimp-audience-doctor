@@ -546,7 +546,8 @@ class SummaryTests(unittest.TestCase):
         findings, contacts, as_of, source, _ = run_audit(
             {"Opt-in Source": "Website form", "Member Rating": "1",
              "Last Updated": "2025-01-01", "Opt-in Date": ""},
-            {"Opt-in Source": "Import", "Member Rating": "3",
+            {"Email Address": "bob@beta.example.com",
+             "Opt-in Source": "Import", "Member Rating": "3",
              "Last Updated": "2026-12-09", "Tags": "customer"})
         summary = doctor.summarise(findings, contacts, set(doctor.map_headers(HEADERS)))
         self.assertEqual(summary["by_source_hygiene"]["Website form"], {
